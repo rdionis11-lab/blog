@@ -5,6 +5,7 @@ pubDate: 2026-12-03T15:00:00+07:00
 rubric: instructions
 group: order
 tags: ["чз", "маркировка", "ордерный склад", "отгрузка", "tsd"]
+cover: "/images/covers/orderscheme-chz.png"
 draft: false
 ---
 

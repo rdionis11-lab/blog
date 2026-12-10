@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0d1117"/>
-  <rect x="0" y="0" width="1200" height="8" fill="#EF4444"/>
-  <text x="80" y="120" font-family="Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#EF4444" letter-spacing="4">СОВЕТЫ И ПРАКТИКА</text>
-  <text x="80" y="290" font-family="Segoe UI, sans-serif" font-size="72" font-weight="800" fill="#e6edf3">Мой рабочий стек</text>
-  <text x="80" y="380" font-family="Segoe UI, sans-serif" font-size="72" font-weight="800" fill="#e6edf3">в 2026 году</text>
-  <text x="80" y="500" font-family="Segoe UI, sans-serif" font-size="30" fill="#8b949e">Редактор · Git · отладка обменов · ИИ-помощники</text>
-</svg>

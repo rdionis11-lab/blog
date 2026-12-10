@@ -4,7 +4,7 @@ description: "Реальный код из проекта СкладскойУч
 pubDate: 2026-11-27T20:15:00+07:00
 rubric: exchange
 tags: ["битрикс24", "обмен", "мониторинг", "код", "rest"]
-cover: "/images/covers/obmen-pillar.svg"
+cover: "/images/covers/zhurnal-events-final.png"
 draft: false
 featured: false
 verdict:

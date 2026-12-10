@@ -4,7 +4,7 @@ description: "Зарисовка из практики: тихий сбой си
 pubDate: 2026-12-08T09:45:00+07:00
 rubric: pain
 tags: ["битрикс24", "обмен", "мониторинг", "журнал"]
-cover: "/images/covers/default.svg"
+cover: "/images/covers/pain-logging-final.png"
 draft: false
 ---
 

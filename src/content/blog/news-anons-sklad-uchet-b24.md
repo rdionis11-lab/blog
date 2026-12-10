@@ -4,7 +4,7 @@ description: "Заканчиваю версию 1.0.x расширения Ск�
 pubDate: 2026-12-06T22:30:00+07:00
 rubric: news
 tags: ["битрикс24", "склад", "бухгалтерия", "обмен", "расширение", "анонс"]
-cover: "/images/covers/obmen-pillar.svg"
+cover: "/images/covers/news-sklad-b24-final.png"
 featured: false
 draft: false
 verdict:

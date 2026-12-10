@@ -4,7 +4,7 @@ description: "Короткая зарисовка из практики: нет�
 pubDate: 2026-11-19T19:00:00+07:00
 rubric: pain
 tags: ["битрикс24", "коннектор", "обмен"]
-cover: "/images/covers/default.svg"
+cover: "/images/covers/pain-konnektor-final.png"
 draft: false
 ---
 

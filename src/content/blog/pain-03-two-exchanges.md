@@ -4,7 +4,7 @@ description: "Короткая зарисовка по итогам опроса
 pubDate: 2026-12-09T08:10:00+07:00
 rubric: pain
 tags: ["битрикс24", "коннектор", "обмен"]
-cover: "/images/covers/default.svg"
+cover: "/images/covers/pain-two-exchanges-final.png"
 draft: false
 ---
 

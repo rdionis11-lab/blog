@@ -4,7 +4,7 @@ description: "Универсальный порядок приёмки по Че
 pubDate: 2026-11-30T12:00:00+07:00
 rubric: instructions
 tags: ["чз", "маркировка", "приёмка", "tsd", "методика"]
-cover: "/images/covers/marking-reception.jpg"
+cover: "/images/covers/priemka-chz-branded.png"
 draft: false
 ---
 
