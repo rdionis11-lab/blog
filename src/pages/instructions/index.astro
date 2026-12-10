@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const all = await getCollection('blog', ({ data }) => !data.draft && data.rubric === 'instructions');
+const posts = all.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Инструкции">
+  <div class="container">
+    <h1 style="margin-bottom:6px">Инструкции</h1>
+    <p style="color:var(--text-dim); max-width:720px">
+      Рабочие регламенты по маркировке («Честный ЗНАК», маркированный товар) и обмену — то, что в проектах встроено прямо в конфигурации как часть продукта.
+      Читаются здесь; для клиентов поставляются во встроенных HTML-инструкциях расширений.
+    </p>
+
+    <style>
+      .lock-note { display:flex; gap:10px; align-items:center; margin-top:22px; padding:14px 18px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-soft); color:var(--text-dim); font-size:0.92rem; user-select:none; }
+    </style>
+    <div class="lock-note">🔒 Раздел «только чтение»: копирование текста и сохранение страницы отключены.</div>
+
+    <div class="posts-grid" style="margin-top:28px">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </div>
+</BaseLayout>

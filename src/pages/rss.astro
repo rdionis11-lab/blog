@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Подписка на обновления">
+  <div class="container" style="max-width:760px">
+    <h1>📡 Подписка на обновления</h1>
+
+    <p style="color:var(--text-dim); font-size:1.05rem">
+      Лента свежих статей готова и отдаётся по адресу <code>/rss.xml</code> — можно забирать любым RSS-ридером прямо сейчас.
+      Но красивая страница подписки с превью ленты появится здесь чуть позже 👷
+    </p>
+
+    <div class="callout">
+      <strong>Пока что три рабочих способа не пропустить выход статьи:</strong>
+      <ul style="margin:10px 0 4px">
+        <li><a href="/rss.xml">RSS-лента</a> — добавить в свой ридер (Feedly, Inoreader, Яндекс.Браузер).</li>
+        <li><a href="https://t.me/agent_v_terminale">Telegram-канал</a> — анонсы приходят туда первыми.</li>
+        <li>Список статей на сайте: <a href="/blog">/blog</a>.</li>
+      </ul>
+    </div>
+
+    <p style="margin-top:26px"><a href="/blog">← Ко всем статьям</a></p>
+  </div>
+</BaseLayout>

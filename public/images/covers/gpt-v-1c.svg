@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0d1117"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#3E7BFA"/>
+  <text x="80" y="120" font-family="Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#3E7BFA" letter-spacing="4">ИИ В 1С</text>
+  <text x="80" y="290" font-family="Segoe UI, sans-serif" font-size="72" font-weight="800" fill="#e6edf3">GPT изнутри</text>
+  <text x="80" y="380" font-family="Segoe UI, sans-serif" font-size="72" font-weight="800" fill="#e6edf3">конфигурации за вечер</text>
+  <text x="80" y="500" font-family="Segoe UI, sans-serif" font-size="30" fill="#8b949e">HTTP-сервис · ключи · код · первый сценарий</text>
+  <g stroke="#3E7BFA" stroke-width="5" fill="none" opacity="0.85">
+    <circle cx="1050" cy="470" r="14"/><circle cx="1000" cy="430" r="10"/><circle cx="1100" cy="430" r="10"/>
+    <circle cx="1000" cy="510" r="10"/><circle cx="1100" cy="510" r="10"/>
+    <line x1="1050" y1="470" x2="1000" y2="430"/><line x1="1050" y1="470" x2="1100" y2="430"/>
+    <line x1="1050" y1="470" x2="1000" y2="510"/><line x1="1050" y1="470" x2="1100" y2="510"/>
+  </g>
+</svg>

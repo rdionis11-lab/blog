@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE, CONTACTS } from '../consts';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+// главная лента — строго по дате публикации, без отдельного «featured» в начале
+const latest = posts.slice(0, 8);
+---
+
+<BaseLayout title={SITE.tagline}>
+  <div class="container">
+    <section class="hero">
+      <h1>{SITE.title}</h1>
+      <p class="lead">{SITE.description}</p>
+      <p style="margin-top:26px; display:flex; align-items:center; gap:18px; flex-wrap:wrap">
+        <a href={CONTACTS.telegram} class="rubric-badge" style="background:#3E7BFA; padding:8px 18px; font-size:0.85rem;">Telegram-канал →</a>
+        <span style="color:var(--text-dim); font-style:italic">🏍 {SITE.motto}</span>
+      </p>
+    </section>
+
+    <section>
+      <img src="/images/covers/hardcore-cover.png" alt="{SITE.motto}" style="width:100%; max-width:920px; margin:26px auto 4px; display:block; border-radius:var(--radius); border:1px solid var(--border)" />
+    </section>
+
+    {latest.length > 0 && (
+      <section>
+        <h2 style="margin-bottom:4px">Свежие статьи</h2>
+        <div class="posts-grid">
+          {latest.map((post) => <PostCard post={post} />)}
+        </div>
+        <p style="margin-top:24px"><a href="/blog">Смотреть все статьи →</a></p>
+      </section>
+    )}
+  </div>
+</BaseLayout>

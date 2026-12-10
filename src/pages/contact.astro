@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACTS } from '../consts';
+---
+
+<BaseLayout title="Контакты">
+  <div class="container" style="max-width:760px">
+    <h1>Контакты</h1>
+    <p style="color:var(--text-dim)">Отвечаю в Telegram в течение рабочего дня.</p>
+
+    <ul style="font-size:1.05rem; line-height:2.2">
+      <li>✈️ <a href={CONTACTS.telegram}>Telegram-канал</a> — анонсы статей; вопросы, заказ интеграций и доработок — в личку @Iron70rus.</li>
+      {CONTACTS.email && <li>✉️ <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a></li>}
+    </ul>
+
+    <div class="callout">
+      <strong>Заказ интеграции 1С ↔ Битрикс24?</strong> В первом сообщении опиши коротко: конфигурация 1С и версия, что синхронизируем, объём данных (примерное число документов/справочников). Так я быстрее дам реалистичную оценку.
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Витрина собственных решений. Добавляй объекты в массив — карточка появится на странице.
+const SOLUTIONS = [
+  {
+    name: 'Универсальный REST-клиент Битрикс24 для 1С',
+    status: 'скоро', // готов | скоро | beta
+    version: '',
+    description:
+      'Внешняя обработка/расширение: аутентификация, лимиты запросов, повторные попытки, журнал ошибок. Забирай в репозиторий и адаптируй.',
+    link: null, // '/blog/...' или внешняя ссылка
+    price: null, // например: 'от 15 000 ₽'
+  },
+  {
+    name: 'Монитор обмена 1С ↔ Битрикс24',
+    status: 'скоро',
+    version: '',
+    description: 'Регистр ошибок обмена + алерты в Telegram при падении синхронизации.',
+    link: null,
+    price: null,
+  },
+];
+
+const STATUS_LABEL = { готов: 'Готово к использованию', beta: 'Бета', скоро: 'В разработке' };
+const STATUS_COLOR = { готов: '#22C55E', beta: '#F59E0B', скоро: '#8b949e' };
+---
+
+<BaseLayout title="Мои решения">
+  <div class="container">
+    <h1>Мои решения</h1>
+    <p style="color:var(--text-dim); max-width:640px">
+      Обработки, расширения и компоненты, которые я сделал для себя, а теперь оформляю для вас.
+      Про каждое есть статья с разбором архитектуры.
+    </p>
+
+    <style>
+      .sol-grid { display: grid; gap: 20px; margin-top: 28px; }
+      .sol-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
+      .sol-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .sol-head h3 { margin: 0; font-size: 1.15rem; }
+      .status { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: #fff; padding: 3px 10px; border-radius: 999px; }
+      .sol-card p { color: var(--text-dim); font-size: 0.95rem; margin: 10px 0 14px; }
+      .price { font-weight: 700; }
+    </style>
+
+    <div class="sol-grid">
+      {SOLUTIONS.map((s) => (
+        <div class="sol-card">
+          <div class="sol-head">
+            <h3>{s.name} {s.version && <span style="color:var(--text-dim)">v{s.version}</span>}</h3>
+            <span class="status" style={`background:${STATUS_COLOR[s.status]}`}>{STATUS_LABEL[s.status]}</span>
+          </div>
+          <p>{s.description}</p>
+          {s.link
+            ? <a href={s.link}>Подробнее →</a>
+            : <span style="color:var(--text-dim); font-size:0.9rem">Анонс статьи — следи в <a href="/rss">обновлениях</a> или Telegram.</span>}
+          {s.price && <p class="price">{s.price}</p>}
+        </div>
+      ))}
+    </div>
+
+    <div class="callout" style="margin-top:36px">
+      <strong>Нужно под твою конфигурацию?</strong> Пиши в <a href="/contact">контакты</a> — обсуждаем задачу и сроки.
+    </div>
+  </div>
+</BaseLayout>

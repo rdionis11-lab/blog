@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0d1117"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#22C55E"/>
+  <text x="80" y="120" font-family="Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#22C55E" letter-spacing="4">ОБМЕН 1С ↔ БИТРИКС24</text>
+  <text x="80" y="290" font-family="Segoe UI, sans-serif" font-size="72" font-weight="800" fill="#e6edf3">Как я настроил обмен</text>
+  <text x="80" y="380" font-family="Segoe UI, sans-serif" font-size="72" font-weight="800" fill="#e6edf3">и что сделал бы иначе</text>
+  <text x="80" y="500" font-family="Segoe UI, sans-serif" font-size="30" fill="#8b949e">Архитектура · код HTTP-сервисов · грабли · результаты</text>
+  <circle cx="1050" cy="480" r="90" fill="none" stroke="#22C55E" stroke-width="4" opacity="0.6"/>
+  <path d="M1010 480 h80 m-30 -30 l30 30 l-30 30" stroke="#22C55E" stroke-width="6" fill="none" opacity="0.9"/>
+</svg>

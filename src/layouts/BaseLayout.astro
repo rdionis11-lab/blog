@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import { SITE, CONTACTS } from '../consts';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const { title, description = SITE.description, ogImage = '/images/og-default.svg' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {SITE.title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {/* Установлен theme-скрипт заранее, чтобы не мигала белая тема */}
+    <script is:inline>
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light') document.documentElement.dataset.theme = 'light';
+    </script>
+    <!-- Яндекс.Метрика: счётчик 114945539 (iron1c.ru) -->
+    <script is:inline type="text/javascript">
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+      ym(114945539, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114945539" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a href="/" class="logo">Денис<span class="x"> · </span>1С × ИИ × Б24</a>
+        <nav class="nav">
+          <a href="/blog">Статьи</a>
+          <a href="/instructions">Инструкции</a>
+          <a href="/solutions">Решения</a>
+          <a href="/about">Обо мне</a>
+          <a href="/contact">Контакты</a>
+        </nav>
+        <div class="header-right">
+          <a class="rss-link" href="/rss" title="Подписка на обновления (RSS)" aria-label="RSS">📡</a>
+          <button class="theme-toggle" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">🌓</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <span>© {new Date().getFullYear()} {SITE.author} · {SITE.tagline}</span>
+        <span>
+          <a href={CONTACTS.telegram}>Telegram</a> ·
+          <a href="mailto:{CONTACTS.email}">Почта</a> ·
+          <a href="/rss">RSS</a>
+        </span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const el = document.documentElement;
+        const next = el.dataset.theme === 'light' ? 'dark' : 'light';
+        el.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+    </script>
+  </body>
+</html>

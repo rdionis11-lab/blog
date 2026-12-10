@@ -1,0 +1,32 @@
+---
+import { rubricBySlug } from '../consts';
+
+interface Props {
+  post: {
+    id: string;
+    data: {
+      title: string;
+      description: string;
+      pubDate: Date;
+      rubric: string;
+      cover: string;
+    };
+  };
+}
+
+const { post } = Astro.props;
+const r = rubricBySlug(post.data.rubric);
+const date = post.data.pubDate.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<a href={`/blog/${post.id}`} class="post-card">
+  <img class="cover" src={post.data.cover} alt="" loading="lazy" />
+  <div class="body">
+    <div class="meta">
+      <span class="rubric-badge" style={`background:${r?.color ?? '#3E7BFA'}`}>{r?.name ?? post.data.rubric}</span>
+      <time datetime={post.data.pubDate.toISOString()}>{date}</time>
+    </div>
+    <h3>{post.data.title}</h3>
+    <p class="desc">{post.data.description}</p>
+  </div>
+</a>

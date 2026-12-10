@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { RUBRICS } from '../../consts';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return RUBRICS.map((r) => ({ params: { rubric: r.slug } }));
+}
+
+const rubricFilter = Astro.params.rubric;
+const activeRubric = RUBRICS.find((r) => r.slug === rubricFilter);
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.rubric === rubricFilter))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title={`Статьи: ${activeRubric.name}`}>
+  <div class="container">
+    <h1 style="margin-bottom:6px">Статьи: {activeRubric.name}</h1>
+
+    <div class="filter-bar">
+      <a href="/blog">Все</a>
+      {RUBRICS.map((r) => (
+        <a href={`/blog/${r.slug}`} class:list={[{ active: rubricFilter === r.slug }]}>
+          {r.name}
+        </a>
+      ))}
+    </div>
+
+    {posts.length > 0 ? (
+      <div class="posts-grid">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+    ) : (
+      <p style="color:var(--text-dim); margin-top:32px">Здесь пока пусто — статья в работе.</p>
+    )}
+  </div>
+</BaseLayout>

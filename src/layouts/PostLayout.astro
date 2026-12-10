@@ -1,0 +1,88 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { rubricBySlug, CONTACTS } from '../consts';
+
+const telegram = CONTACTS.telegram;
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  rubric: string;
+  tags: string[];
+  cover: string;
+  verdict?: { worked: string; broke: string; learned: string; joke: string };
+}
+
+const { title, description, pubDate, updatedDate, rubric, tags, cover, verdict: frontmatterVerdict } = Astro.props;
+const isInstructions = rubric === 'instructions';
+const r = rubricBySlug(rubric);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title={title} description={description} ogImage={cover}>
+  <div class:list={['container', { 'instructions-only': isInstructions, 'no-print': isInstructions }]} id="post-root">
+    <article class="post">
+      <p class="post-meta">
+        <span class="rubric-badge" style={`background:${r?.color ?? '#3E7BFA'}`}>{r?.name ?? rubric}</span>
+        <time datetime={pubDate.toISOString()}>{fmt(pubDate)}</time>
+        {updatedDate && <span>· обновлено {fmt(updatedDate)}</span>}
+      </p>
+
+      <h1>{title}</h1>
+
+      {cover && <img class="post-cover" src={cover} alt={description} />}
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <!-- Рубрика «Вердикт хардкорщика»: заполняется frontmatter.verdict -->
+      {frontmatterVerdict && (
+        <div class="verdict">
+          <h3>🏍 Вердикт хардкорщика</h3>
+          <ul>
+            <li><strong>Работало:</strong> {frontmatterVerdict.worked}</li>
+            <li><strong>Сломалось:</strong> {frontmatterVerdict.broke}</li>
+            <li><strong>Научился:</strong> {frontmatterVerdict.learned}</li>
+          </ul>
+          <p class="verdict-joke">{frontmatterVerdict.joke}</p>
+        </div>
+      )}
+
+      {tags.length > 0 && (
+        <div class="tags">
+          {tags.map((t) => <span class="tag">#{t}</span>)}
+        </div>
+      )}
+
+      <div class="callout">
+        <strong>Нашёл ошибку или есть вопрос?</strong> Напиши мне в <a href={telegram}>Telegram</a> — дополню статью. Если тема полезна, подписывайся на <a href="/rss">обновления</a> или канал, чтобы не пропустить продолжение серии.
+      </div>
+
+      <div class="post-nav">
+        <a href="/blog">← Все статьи</a>
+        <a href="/solutions">Мои решения →</a>
+      </div>
+    </article>
+  </div>
+
+  {isInstructions && (
+    <script is:inline>
+      (() => {
+        const root = document.getElementById('post-root');
+        // блокировка копирования и сохранения страницы для раздела «Инструкции»
+        root.addEventListener('contextmenu', (e) => e.preventDefault());
+        root.addEventListener('copy', (e) => { e.preventDefault(); e.clipboardData.setData('text/plain', 'Раздел «Инструкции» доступен только для чтения.'); });
+        root.addEventListener('cut', (e) => e.preventDefault());
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && ['s','p','u','c','x'].includes(e.key.toLowerCase())) { e.preventDefault(); }
+          if (e.key === 'PrintScreen') { navigator.clipboard.writeText('Снимки экрана в этом разделе отключены'); }
+        });
+        document.documentElement.classList.add('no-print');
+      })();
+    </script>
+  )}
+</BaseLayout>

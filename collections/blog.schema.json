@@ -1,0 +1,111 @@
+{
+  "$ref": "#/definitions/blog",
+  "definitions": {
+    "blog": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "pubDate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
+        },
+        "updatedDate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
+        },
+        "rubric": {
+          "type": "string",
+          "enum": [
+            "ai",
+            "exchange",
+            "solutions",
+            "news",
+            "tips",
+            "instructions",
+            "pain"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "cover": {
+          "type": "string",
+          "default": "/images/covers/default.svg"
+        },
+        "draft": {
+          "type": "boolean",
+          "default": false
+        },
+        "featured": {
+          "type": "boolean",
+          "default": false
+        },
+        "verdict": {
+          "type": "object",
+          "properties": {
+            "worked": {
+              "type": "string"
+            },
+            "broke": {
+              "type": "string"
+            },
+            "learned": {
+              "type": "string"
+            },
+            "joke": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "worked",
+            "broke",
+            "learned",
+            "joke"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "pubDate",
+        "rubric"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

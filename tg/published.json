@@ -1,0 +1,46 @@
+{
+  "gpt-iznutri-1c": {
+    "message_id": 8,
+    "date": "2026-12-07T16:16:51.909Z"
+  },
+  "obmen-1c-bitrix-pillar": {
+    "message_id": 9,
+    "date": "2026-12-07T16:16:52.537Z"
+  },
+  "news-anons-sklad-uchet-b24": {
+    "message_id": 15,
+    "date": "2026-12-07T16:51:21.911Z"
+  },
+  "instr-priemka-chz": {
+    "message_id": 18,
+    "date": "2026-12-07T17:07:34.5032494Z"
+  },
+  "instr-ordernaya-prodazha-chz": {
+    "message_id": 19,
+    "date": "2026-12-07T17:07:34.5479741Z"
+  },
+  "zhurnal-sobytij-1c-bitrix": {
+    "message_id": null,
+    "vk_post_id": 6,
+    "date": "2026-12-09T03:29:19.1081523Z",
+    "vk": true
+  },
+  "pain-01-konnektor": {
+    "message_id": null,
+    "vk_post_id": null,
+    "date": "2026-12-09T03:30:33.6516833Z",
+    "vk": false
+  },
+  "pain-02-logging": {
+    "message_id": null,
+    "vk_post_id": null,
+    "date": "2026-12-09T03:30:33.6929819Z",
+    "vk": false
+  },
+  "pain-03-two-exchanges": {
+    "message_id": null,
+    "vk_post_id": 7,
+    "date": "2026-12-09T03:31:51.8210491Z",
+    "vk": true
+  }
+}
