@@ -48,6 +48,8 @@ async function main() {
     if (DRY) { console.log(`DRY RUN would post:\n${text}\n---`); continue; }
 
     // ВК-версия: plain-текст с utm=vk (публикуется первым — Telegram может быть недоступен без VPN)
+    let vkPostId = null;
+    let vkError = null;
     try {
       const vkText = [
         `📰 ${fm.title || id}`,
@@ -56,9 +58,15 @@ async function main() {
         ``,
         `${SITE_URL}/blog/${id}/?utm_source=vk&utm_medium=post`,
       ].join('\n');
-      const execFile = require('child_process').execFileSync;
-      execFile('node', [path.join(__dirname, 'vk-post.cjs'), vkText], { stdio: 'inherit' });
-    } catch (e) { console.warn('VK skipped:', e.message.split('\n')[0]); }
+      const execFileSync = require('child_process').execFileSync;
+      const out = execFileSync(process.execPath, [path.join(__dirname, 'vk-post.cjs'), vkText], { encoding: 'utf8' });
+      const m = /post ok id=(\d+)/.exec(out);
+      if (m) vkPostId = Number(m[1]);
+      console.log(out.trim());
+    } catch (e) {
+      vkError = e.message.split('\n')[0];
+      console.warn('VK skipped:', vkError);
+    }
 
     const res = await fetch(`https://api.telegram.org/bot${fs.readFileSync(path.join(__dirname, 'tg-token.txt'), 'utf8').trim()}/sendMessage`, {
       method: 'POST',
@@ -67,9 +75,15 @@ async function main() {
     });
     const j = await res.json();
     if (!j.ok) throw new Error(`${id}: ${j.description}`);
-    reg[id] = { message_id: j.result.message_id, date: new Date().toISOString(), vk: true };
+    reg[id] = {
+      message_id: j.result.message_id,
+      vk_post_id: vkPostId,
+      vk: vkPostId !== null,
+      vk_error: vkError,
+      date: new Date().toISOString(),
+    };
     fs.writeFileSync(REGISTRY, JSON.stringify(reg, null, 2));
-    console.log(`announced: ${id} (msg ${j.result.message_id})`);
+    console.log(`announced: ${id} (msg ${j.result.message_id}, vk ${vkPostId ?? 'failed'})`);
   }
 }
 
