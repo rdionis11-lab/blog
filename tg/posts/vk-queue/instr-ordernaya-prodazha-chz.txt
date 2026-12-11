@@ -1,0 +1,9 @@
+# ВК: instr-ordernaya-prodazha-chz
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\orderscheme-chz.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+Инструкция: ордерная схема продажи маркированного товара (УТ 11.6)
+
+Продажа через складские ордера: роли менеджера и кладовщика, подбор кодов на ТСД, перенос марок в реализацию, проверка марок, 17 подводных камней.
+
+https://iron1c.ru/blog/instr-ordernaya-prodazha-chz/?utm_source=vk&utm_medium=post

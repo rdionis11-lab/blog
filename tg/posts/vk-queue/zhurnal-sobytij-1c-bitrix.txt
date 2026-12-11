@@ -1,0 +1,9 @@
+# ВК: zhurnal-sobytij-1c-bitrix
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\zhurnal-events-final.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+Журнал событий обмена 1С ↔ Битрикс24: как устроено логирование на самом деле
+
+Реальный код из проекта СкладскойУчетБ24: единая точка выхода в REST с записью каждого вызова, пробный прогон, ретраи QUERY_LIMIT_EXCEEDED и отчёт СКД с цветовой индикацией ошибок.
+
+https://iron1c.ru/blog/zhurnal-sobytij-1c-bitrix/?utm_source=vk&utm_medium=post

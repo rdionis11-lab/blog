@@ -1,0 +1,9 @@
+# ВК: pain-03-two-exchanges
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\pain-two-exchanges-final.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+Боль №3. Два обмена одновременно, или кто главный при конфликте
+
+Короткая зарисовка по итогам опроса канала: почему самописный и типовой коннектор в одной архитектуре дороже любого сбоя.
+
+https://iron1c.ru/blog/pain-03-two-exchanges/?utm_source=vk&utm_medium=post

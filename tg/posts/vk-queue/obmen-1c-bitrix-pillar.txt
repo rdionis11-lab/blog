@@ -1,0 +1,9 @@
+# ВК: obmen-1c-bitrix-pillar
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\obmen-pillar.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+Как я настроил обмен 1С ↔ Битрикс24 и что бы сделал иначе
+
+Реальный кейс: от нетиповых документов с 21 табличной частью до полноценного самописного обмена файлами, складом и смарт-процессами. Архитектура, код, грабли.
+
+https://iron1c.ru/blog/obmen-1c-bitrix-pillar/?utm_source=vk&utm_medium=post

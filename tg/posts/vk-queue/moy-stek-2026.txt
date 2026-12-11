@@ -1,0 +1,9 @@
+# ВК: moy-stek-2026
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\stack-2026.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+Мой рабочий стек 1С-специалиста в 2026: чем пишу, чем отлаживаю, где храню код
+
+Личные инструменты без корпоративного пафоса: пакетный конфигуратор, PowerShell-сборка, Git для XML-выгрузок, Python для REST и ИИ, который реально помогает.
+
+https://iron1c.ru/blog/moy-stek-2026/?utm_source=vk&utm_medium=post

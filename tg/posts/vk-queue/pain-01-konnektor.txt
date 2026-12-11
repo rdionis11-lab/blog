@@ -1,0 +1,9 @@
+# ВК: pain-01-konnektor
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\pain-konnektor-final.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+Боль №1. Коннектор не вывез файлы, или с чего начинается свой обмен
+
+Короткая зарисовка из практики: нетиповые документы с 21 табличной частью, файлы между 1С и Битрикс24 и полгода жизни двух обменов одновременно.
+
+https://iron1c.ru/blog/pain-01-konnektor/?utm_source=vk&utm_medium=post

@@ -47,26 +47,36 @@ async function main() {
 
     if (DRY) { console.log(`DRY RUN would post:\n${text}\n---`); continue; }
 
-    // ВК-версия: plain-текст с utm=vk (публикуется первым — Telegram может быть недоступен без VPN)
-    let vkPostId = null;
-    let vkError = null;
-    try {
-      const vkText = [
-        fm.title || id,
-        ``,
-        (fm.description || '').slice(0, 300),
-        ``,
-        `${SITE_URL}/blog/${id}/?utm_source=vk&utm_medium=post`,
-      ].join('\n').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '');
-      const execFileSync = require('child_process').execFileSync;
-      const out = execFileSync(process.execPath, [path.join(__dirname, 'vk-post.cjs'), vkText], { encoding: 'utf8' });
-      const m = /post ok id=(\d+)/.exec(out);
-      if (m) vkPostId = Number(m[1]);
-      console.log(out.trim());
-    } catch (e) {
-      vkError = e.message.split('\n')[0];
-      console.warn('VK skipped:', vkError);
-    }
+    // ВК: групповой токен не умеет ни фото, ни превью ссылок (error 27 / link_photo_sizing_rule).
+    // Поэтому готовим готовый к публикации текст + путь к обложке — публикует человек через UI ВК,
+    // там превью с картинкой подтягивается по og:image.
+    const coverRel = (fm.cover || '').replace(/^\//, '');
+    const coverAbs = coverRel ? path.join(ROOT, 'public', coverRel) : null;
+    const vkText = [
+      fm.title || id,
+      ``,
+      (fm.description || '').slice(0, 300),
+      ``,
+      `${SITE_URL}/blog/${id}/?utm_source=vk&utm_medium=post`,
+    ].join('\n')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{1F000}-\u{1F2FF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu, '')
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/\s+([».,;:!?])/g, '$1')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+
+    const queueDir = path.join(__dirname, 'posts', 'vk-queue');
+    fs.mkdirSync(queueDir, { recursive: true });
+    const queueFile = path.join(queueDir, `${id}.txt`);
+    const header = [
+      `# ВК-пост для ручной публикации: ${id}`,
+      `# Обложка: ${coverAbs && fs.existsSync(coverAbs) ? coverAbs : 'не найдена'}`,
+      `# Публикация: vk.com/vibe_notes -> «Добавить запись» -> вставить текст -> прикрепить обложку -> Опубликовать`,
+      `---`,
+      ``,
+    ].join('\n');
+    fs.writeFileSync(queueFile, header + vkText + '\n', 'utf8');
+    console.log(`VK: подготовлен пост для ручной публикации -> ${path.relative(ROOT, queueFile)}`);
 
     const res = await fetch(`https://api.telegram.org/bot${fs.readFileSync(path.join(__dirname, 'tg-token.txt'), 'utf8').trim()}/sendMessage`, {
       method: 'POST',
@@ -77,13 +87,13 @@ async function main() {
     if (!j.ok) throw new Error(`${id}: ${j.description}`);
     reg[id] = {
       message_id: j.result.message_id,
-      vk_post_id: vkPostId,
-      vk: vkPostId !== null,
-      vk_error: vkError,
+      vk_post_id: null,
+      vk: false,
+      vk_queue: path.relative(ROOT, queueFile),
       date: new Date().toISOString(),
     };
     fs.writeFileSync(REGISTRY, JSON.stringify(reg, null, 2));
-    console.log(`announced: ${id} (msg ${j.result.message_id}, vk ${vkPostId ?? 'failed'})`);
+    console.log(`announced: ${id} (msg ${j.result.message_id}, VK -> в очередь)`);
   }
 }
 

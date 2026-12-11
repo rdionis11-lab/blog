@@ -1,0 +1,9 @@
+# ВК: pain-02-logging
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\pain-logging-final.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+Боль №2. Обмен упал в 6 утра, или почему без журнала он «работает сам»
+
+Зарисовка из практики: тихий сбой синхронизации, около сотни непроведённых документов и железное правило — не зафиксировано значит не было.
+
+https://iron1c.ru/blog/pain-02-logging/?utm_source=vk&utm_medium=post

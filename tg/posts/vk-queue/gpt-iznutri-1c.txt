@@ -1,0 +1,9 @@
+# ВК: gpt-iznutri-1c
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\gpt-inside-1c.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+GPT изнутри конфигурации 1С: подключаем LLM через HTTP-сервис за один вечер
+
+Пошаговый рецепт: общий модуль вызова API, ключи, обработка ошибок. Скриншоты и готовый код.
+
+https://iron1c.ru/blog/gpt-iznutri-1c/?utm_source=vk&utm_medium=post

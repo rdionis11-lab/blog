@@ -1,0 +1,9 @@
+# ВК: ai-v-bp3-chat-dokument
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\ai-v-bp3.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+ИИ в 1С:Бухгалтерии 3.0 — чат, который сам читает входящие документы и делает черновики
+
+Реальный проект: расширение «Чат» для БП 3.0 на GigaChat и Yandex AI Studio. Разбор счетов, договоров, ТОРГ-12 и КС-2 до непроведённого черновика. Архитектура, 20 граблей из практики.
+
+https://iron1c.ru/blog/ai-v-bp3-chat-dokument/?utm_source=vk&utm_medium=post

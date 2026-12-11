@@ -1,0 +1,9 @@
+# ВК: news-anons-sklad-uchet-b24
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\news-sklad-b24-final.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+Анонс: складской учёт в коробочном Битрикс24 ↔ 1С:БП — расширение готово
+
+Заканчиваю версию 1.0.x расширения СкладскойУчетБ24: документы синхронизируются из БП в Битрикс24, кладовщик работает в CRM, сверка остатков с подсветкой расхождений. Скоро — разбор архитектуры.
+
+https://iron1c.ru/blog/news-anons-sklad-uchet-b24/?utm_source=vk&utm_medium=post
