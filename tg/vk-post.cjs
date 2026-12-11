@@ -7,6 +7,16 @@ const SECRETS = path.join(__dirname, 'vk-token.txt');
 const GROUP_ID = -243987499; // vibe_notes / «Агент в терминале»
 const V = '5.199';
 
+// В ВК публикуем без эмодзи (правило продвижения: строгий деловой тон).
+function stripEmoji(text) {
+  return text
+    .replace(/[\u{1F300}-\u{1FAFF}\u{1F000}-\u{1F2FF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\s+([».,;:!?])/g, '$1')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function token() {
   const line = fs.readFileSync(SECRETS, 'utf8').split(/\r?\n/).find((l) => l.startsWith('ACCESS_TOKEN='));
   if (!line) throw new Error('ACCESS_TOKEN не найден в vk-token.txt');
@@ -64,6 +74,7 @@ async function post(message, imagePath) {
   let message = fs.existsSync(args[0]) ? fs.readFileSync(args[0], 'utf8') : args[0];
   const photoIdx = args.indexOf('--photo');
   const photo = photoIdx >= 0 ? args[photoIdx + 1] : null;
-  message = message.replace(/^---[\s\S]*?---/, '').trim().slice(0, 4096);
+  message = message.replace(/^---[\s\S]*?---/, '').trim();
+  message = stripEmoji(message).slice(0, 4096);
   await post(message, photo);
 })().catch((e) => { console.error(e.message); process.exit(1); });

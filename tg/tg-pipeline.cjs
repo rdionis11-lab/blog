@@ -52,12 +52,12 @@ async function main() {
     let vkError = null;
     try {
       const vkText = [
-        `📰 ${fm.title || id}`,
+        fm.title || id,
         ``,
         (fm.description || '').slice(0, 300),
         ``,
         `${SITE_URL}/blog/${id}/?utm_source=vk&utm_medium=post`,
-      ].join('\n');
+      ].join('\n').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '');
       const execFileSync = require('child_process').execFileSync;
       const out = execFileSync(process.execPath, [path.join(__dirname, 'vk-post.cjs'), vkText], { encoding: 'utf8' });
       const m = /post ok id=(\d+)/.exec(out);
