@@ -3,7 +3,13 @@
 const fs = require('fs');
 const path = require('path');
 
-const KEY = 'sk-HDkzKBnAd2xpocV57I8oJYHd8UI5tNWZ';
+// Ключ не хранится в коде: берём из переменной окружения PROXYAPI_KEY
+// или из файла tg/proxyapi-key.txt (он в .gitignore).
+const KEY = process.env.PROXYAPI_KEY
+  || (fs.existsSync(path.join(__dirname, 'proxyapi-key.txt'))
+    ? fs.readFileSync(path.join(__dirname, 'proxyapi-key.txt'), 'utf8').trim()
+    : '');
+if (!KEY) throw new Error('PROXYAPI_KEY не задан: положите ключ в tg/proxyapi-key.txt или задайте переменную PROXYAPI_KEY');
 const MODEL = 'bytedance-seed/seedream-5-0-flash';
 // ПРАВИЛО из HANDOVER: генератор путает буквы — сцена без надписей, текст поверх через Pillow.
 const NO_TEXT = '. No text, no letters, no words, no symbols, no watermark anywhere in the image.';

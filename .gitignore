@@ -14,3 +14,13 @@ dist/
 
 # токен Telegram-бота — никогда не коммитить
 tg/tg-token.txt
+tg/proxyapi-key.txt
+
+# дубли служебной папки и любые секреты
+tg/tg/
+tg/*secret*
+tg/*-key.txt
+
+# токены ВК
+tg/vk-token.txt
+tg/vk-secrets*.txt
