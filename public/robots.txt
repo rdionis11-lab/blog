@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /cdn-cgi
+
+Sitemap: https://iron1c.ru/sitemap-index.xml

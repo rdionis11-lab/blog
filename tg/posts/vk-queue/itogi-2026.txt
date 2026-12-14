@@ -1,0 +1,9 @@
+# ВК: itogi-2026
+# Обложка: C:\Users\User\Documents\deepseek-harness\blog-start\blog-site\public\images\covers\itogi-2026.png
+# Как публиковать: vk.com/vibe_notes -> Добавить запись -> текст ниже -> прикрепить обложку -> Опубликовать
+---
+Итоги 2026 года: что реально изменилось в 1С, Битрикс24 и ИИ
+
+Личный обзор практика: платформа 8.3.27 как новая база релизов, REST 3.0 в Битрикс24 (каталог, склад, задачи, знания) и переход ИИ от чат-ботов к агентам.
+
+https://iron1c.ru/blog/itogi-2026/?utm_source=vk&utm_medium=post
