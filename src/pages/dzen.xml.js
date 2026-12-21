@@ -20,7 +20,11 @@ const mdProcessor = unified()
 
 async function markdownToHtml(md) {
   const file = await mdProcessor.process(md || '');
-  return String(file);
+  // Дзену нужны абсолютные адреса картинок/видео/ссылок внутри content:encoded
+  return String(file).replace(
+    /\b(src|href|poster)="\/(?!\/)/g,
+    (_m, attr) => `${attr}="${SITE_URL}/`
+  );
 }
 
 function readBody(post) {
